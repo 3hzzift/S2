@@ -499,7 +499,7 @@ html[data-accent-tone="light"][data-theme="light"]{--accent-text:var(--ink);}
 .rail-mark h1{font-size:34px; letter-spacing:-.06em; font-weight:800;}
 
 /* ───────────── COVER (메인 이미지) ───────────── */
-.cover{position:relative; min-height:clamp(320px,62vh,640px); display:flex; flex-direction:column;
+.cover{position:relative; display:flex; flex-direction:column;
   border-bottom:1px solid var(--hair); padding:18px 4px 16px; overflow:hidden; isolation:isolate;}
 .cover-top,.cover-bot{position:relative; z-index:3; display:flex; justify-content:space-between; gap:16px;}
 .cover-top .mono b,.cover-bot .mono b{color:var(--ink); font-weight:700;}
@@ -508,12 +508,13 @@ html[data-accent-tone="light"][data-theme="light"]{--accent-text:var(--ink);}
   pointer-events:none; user-select:none;}
 .cover-ghost span{font-size:clamp(90px,19vw,300px); font-weight:800; letter-spacing:-.07em; line-height:.8;
   color:transparent; -webkit-text-stroke:1px var(--g2); white-space:nowrap; text-transform:lowercase;}
-.cover-stage{position:relative; z-index:1; flex:1; display:flex; min-height:0; padding:10px 0;}
+.cover-stage{position:relative; z-index:1; display:flex; align-items:flex-end; padding:clamp(14px,3vh,28px) 0 6px;}
+.cover.bare .cover-cap{margin-top:clamp(18px,4vh,40px);}
 .cover-stage.p-left{justify-content:flex-start;}
 .cover-stage.p-center{justify-content:center;}
 .cover-stage.p-right{justify-content:flex-end;}
-.cover-stage img{display:block; object-fit:contain; background:transparent; max-width:100%;
-  height:var(--cover-h,46vh); align-self:flex-end;}
+.cover-stage img{display:block; background:transparent; width:auto; height:auto; max-width:100%;
+  max-height:var(--cover-h,46vh);}
 .cover-stage.s-s{--cover-h:clamp(200px,34vh,360px);}
 .cover-stage.s-m{--cover-h:clamp(240px,46vh,500px);}
 .cover-stage.s-l{--cover-h:clamp(280px,58vh,620px);}
@@ -533,9 +534,7 @@ html[data-accent-tone="light"][data-theme="light"]{--accent-text:var(--ink);}
 .cover-dday .big{font-size:clamp(34px,4.6vw,58px); font-weight:800; letter-spacing:-.05em; line-height:.8;}
 .cover-dday .pre{font-family:var(--mono); font-size:11px; font-weight:700; background:var(--ink); color:var(--paper); padding:2px 4px;}
 .cover .reg.tl{top:12px; left:-2px;} .cover .reg.tr{top:12px; right:-2px;}
-.cover-empty{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; align-items:center;
   justify-content:center; gap:14px; text-align:center; border:1px dashed var(--g2); margin:12px 0; padding:24px;}
-.cover-empty p{margin:0; font-size:12.5px; color:var(--g1); line-height:1.7;}
 
 /* 설정 — 커버 미리보기 */
 .coverprev{position:relative; border:1px solid var(--hair); min-height:180px; display:flex; align-items:center;
@@ -544,6 +543,60 @@ html[data-accent-tone="light"][data-theme="light"]{--accent-text:var(--ink);}
 .coverprev img{max-height:240px; max-width:100%; object-fit:contain; display:block;}
 .coverprev .badge{position:absolute; left:0; top:0; background:var(--chip-bg); color:var(--chip-fg);
   font-family:var(--mono); font-size:9px; letter-spacing:.12em; padding:3px 6px;}
+
+/* ───────────── EDITOR (새로 쓰기·편집 창) — 가볍게, 포스터 톤 ───────────── */
+.modal.edit{background:var(--paper); border:1px solid var(--ink); max-width:600px;}
+.modal.edit.wide{max-width:760px;}
+.mhead{padding:14px 20px 12px; border-bottom:1px solid var(--hair); background:var(--paper);}
+.mhead-row{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.mhead-row .mono{color:var(--g1);} .mhead-row .mono b{color:var(--ink); font-weight:700;}
+.mhead .close{margin-right:-6px;}
+.mhead-t{margin:6px 0 0; font-size:clamp(30px,4.4vw,44px); line-height:.86; font-weight:800; letter-spacing:-.055em;}
+.mhead-t mark{display:inline-block; line-height:.86; background:var(--ink); color:var(--paper); padding:.02em .06em .08em;}
+.mhead-t .stop{color:var(--accent-text);}
+.modal.edit .modal-body{padding:18px 20px 20px;}
+.modal.edit .form{gap:18px;}
+.modal.edit .f2{gap:18px;}
+.modal.edit .field{gap:3px;}
+.modal.edit .lab{font-size:8.5px; color:var(--g1);}
+.modal.edit .in{border:none; border-bottom:1px solid var(--g2); background:transparent; padding:7px 0 8px;
+  font-size:16px; line-height:1.4;}
+.modal.edit .in:focus{outline:none; border-bottom-color:var(--ink); box-shadow:0 1px 0 var(--ink);}
+.modal.edit .in.lg{font-size:26px; font-weight:800; letter-spacing:-.04em; padding:4px 0 8px;}
+.modal.edit .in::placeholder{color:var(--g2);}
+.modal.edit select.in{-webkit-appearance:none; appearance:none; padding-right:20px; cursor:pointer;
+  background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 6px top 55%/5px 5px no-repeat,
+             linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 1px top 55%/5px 5px no-repeat;}
+.modal.edit input[type="date"].in{height:auto; min-height:38px;}
+.modal.edit .ta{border:1px solid var(--hair); background:var(--pane); padding:12px 12px; margin-top:4px;}
+.modal.edit .ta:focus{border-color:var(--ink); box-shadow:none;}
+.modal.edit .ta.lg{min-height:220px;}
+.modal.edit .mdprev{border:1px solid var(--hair); background:var(--pane);}
+.modal.edit .seg{gap:16px;}
+.modal.edit .seg button{flex:0 0 auto; border:none; background:none; padding:6px 0; margin:0; color:var(--g1);
+  font-family:var(--mono); font-size:9.5px; font-weight:400; letter-spacing:.14em; box-shadow:inset 0 -1px 0 transparent;}
+.modal.edit .seg button.on{color:var(--ink); font-weight:700; box-shadow:inset 0 -2px 0 var(--ink);}
+.modal.edit .editbar{align-items:center; justify-content:space-between; gap:10px 16px; border-bottom:1px solid var(--hair);}
+.modal.edit .editbar .seg{flex:0 0 auto;}
+.modal.edit .fmtseg{margin:2px 0 4px;}
+.modal.edit .sizer{border:none; padding:0;}
+.modal.edit .sizer button{height:30px;}
+.modal.edit .preview{border:none; border-left:3px solid var(--accent); background:var(--pane); padding:10px 12px;}
+.modal.edit .check{font-size:12.5px; color:var(--g1);}
+.modal.edit .check input{width:15px; height:15px; accent-color:var(--ink);}
+.modal.edit .prevwrap{border:1px solid var(--hair);}
+.modal.edit .prevcell{border-color:var(--hair);}
+.modal.edit .addrow{gap:8px 10px;}
+.modal.edit .addrow .filebtn{flex:1 1 100%; height:58px; border:1px dashed var(--g2); background:var(--pane); color:var(--ink);}
+.modal.edit .addrow .filebtn:hover{border-color:var(--ink);}
+.modal.edit .addrow .in{flex:1 1 auto; min-width:0; width:auto;}
+.modal.edit .addrow > .btn:not(.filebtn){flex:0 0 auto; height:34px; min-height:34px; padding:0 12px;}
+.modal.edit .draftbar{border-color:var(--hair); border-left:3px solid var(--accent); background:var(--pane);}
+.modal.edit .btn{height:36px; font-size:10px; letter-spacing:.16em; padding:0 16px;}
+.modal.edit .foot{border-top:1px solid var(--hair); margin-top:4px; padding-top:14px;}
+.modal.edit .foot .btn:not(.primary){border-color:transparent; background:none; color:var(--g1);}
+.modal.edit .foot .btn:not(.primary):hover{color:var(--ink);}
+.modal.edit .foot .btn.primary{min-width:120px;}
 
 /* ───────────────────────────── RESPONSIVE ───────────────────────────── */
 @media (max-width:1100px){
@@ -568,7 +621,7 @@ html[data-accent-tone="light"][data-theme="light"]{--accent-text:var(--ink);}
   .topbar-h h2{font-size:clamp(38px,12.5vw,64px);}
   .crumb{margin-bottom:10px; font-size:10.5px;}
   .topbar-meta{margin-top:10px;}
-  .cover{min-height:auto; padding:14px 2px 14px;}
+  .cover{padding:14px 2px 14px;}
   .cover-stage.s-s{--cover-h:clamp(180px,32vh,300px);}
   .cover-stage.s-m{--cover-h:clamp(220px,42vh,420px);}
   .cover-stage.s-l{--cover-h:clamp(260px,54vh,520px);}
@@ -624,6 +677,19 @@ html[data-accent-tone="light"][data-theme="light"]{--accent-text:var(--ink);}
     border-top:1px solid var(--line); padding:10px 14px calc(10px + env(safe-area-inset-bottom));}
   .modal .foot .btn{flex:1; min-height:var(--tap); padding:0 8px; font-size:10px; letter-spacing:.06em;}
 
+  .modal.edit{border:none;}
+  .mhead{flex:0 0 auto; padding:12px 16px 12px;}
+  .mhead .close{width:var(--tap); height:var(--tap); justify-content:flex-end; margin:-10px -6px -10px 0;}
+  .mhead-t{font-size:clamp(32px,10vw,44px);}
+  .modal.edit .modal-body{padding:16px 16px calc(80px + env(safe-area-inset-bottom));}
+  .modal.edit .foot{background:var(--paper); border-top:1px solid var(--hair); padding:8px 12px calc(8px + env(safe-area-inset-bottom));}
+  .modal.edit .foot .btn{min-height:42px; height:42px; font-size:10px; letter-spacing:.14em;}
+  .modal.edit .seg button{min-height:38px;}
+  .modal.edit .btn{min-height:38px;}
+  .modal.edit .editbar .seg{flex:0 0 auto;}
+  .modal.edit .sizer{flex:0 0 auto; min-height:38px;}
+  .modal.edit .sizer button{width:34px;}
+  .modal.edit .sizer-lab{display:none;}
   .ta{font-size:16px;}
   .ta.lg{font-size:16px !important; min-height:44vh;}
   .codearea{font-size:16px !important; white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:hidden; line-height:1.55;}
@@ -982,7 +1048,10 @@ const Btn = ({children, variant="", ...rest}) =>
 const Field = ({label, hint, children}) => (
   <label className="field"><span className="lab">{label}{hint?<em>{hint}</em>:null}</span>{children}</label>
 );
+const SECTION = {"01":"D-DAY","02":"GALLERY","03":"LOGS"};
 function Modal({ title, idx="—", onClose, children, wide }){
+  const edit = /·(EDIT|NEW)$/.test(idx);
+  const tw = String(title||"").toLowerCase().split(/\s+/).filter(Boolean);
   useEffect(()=>{
     const h=e=>e.key==="Escape"&&onClose();
     window.addEventListener("keydown",h);
@@ -999,11 +1068,21 @@ function Modal({ title, idx="—", onClose, children, wide }){
   },[onClose]);
   return (
     <div className="scrim" onMouseDown={e=>e.target===e.currentTarget&&onClose()}>
-      <div className={`modal ${wide?"wide":""}`} role="dialog" aria-modal="true">
+      <div className={`modal ${wide?"wide":""} ${edit?"edit":""}`} role="dialog" aria-modal="true">
+        {edit ? (
+          <header className="mhead">
+            <div className="mhead-row">
+              <span className="mono"><b>{idx.split("·")[0]}</b> / {SECTION[idx.split("·")[0]]||"ARCHIVE"} / {idx.split("·")[1]}</span>
+              <button className="close" onClick={onClose} aria-label="닫기"><XIcon/></button>
+            </div>
+            <h3 className="mhead-t">{tw.length>1 ? tw.slice(0,-1).join(" ")+" " : ""}<mark>{tw[tw.length-1]}</mark><span className="stop">.</span></h3>
+          </header>
+        ) : (
         <header className="panel-bar">
           <span className="panel-idx">{idx}</span><span className="panel-t">{title}</span>
           <span className="panel-glyph"><button className="close" onClick={onClose} aria-label="닫기"><XIcon/></button></span>
         </header>
+        )}
         <div className="modal-body">{children}</div>
       </div>
     </div>
@@ -1349,9 +1428,9 @@ function Cover({ data, store, go, lead }){
   const now = new Date();
   const ghost = c.ghost != null && c.ghost !== "" ? c.ghost : pad(now.getMonth()+1) + "." + pad(now.getDate());
   return (
-    <section className="cover">
+    <section className={`cover ${src?"":"bare"}`}>
       <i className="reg tl"/><i className="reg tr"/>
-      {c.ghost !== "-" ? <div className="cover-ghost" aria-hidden="true"><span>{ghost}</span></div> : null}
+      {src && c.ghost !== "-" ? <div className="cover-ghost" aria-hidden="true"><span>{ghost}</span></div> : null}
       <div className="cover-top">
         <p className="mono" style={{margin:"0 0 0 22px"}}><b>N°{pad(data.gallery.length)}</b> — {fmtDate(todayISO())}</p>
         <p className="mono r" style={{margin:"0 22px 0 0"}}>{S.owner ? <>KEPT BY <b>{S.owner}</b></> : "PERSONAL"}<br/>ARCHIVE / {now.getFullYear()}</p>
@@ -1360,12 +1439,7 @@ function Cover({ data, store, go, lead }){
         <div className={`cover-stage p-${c.pos||"center"} s-${c.size||"m"} ${c.fade?"fade":""} ${c.mono?"mono":""}`}>
           <img src={src} alt="" draggable="false"/>
         </div>
-      ) : (
-        <div className="cover-empty">
-          <p>메인 화면에 띄울 사진을 정할 수 있어요.<br/>배경이 투명한 PNG는 투명한 그대로 보여요.</p>
-          <Btn onClick={()=>go("settings",{focus:"cover", at:Date.now()})}>+ 메인 이미지 설정</Btn>
-        </div>
-      )}
+      ) : null}
       <h3 className="cover-cap">{head}<mark>{tail}</mark><span className="stop">.</span></h3>
       <div className="cover-bot">
         <div className="cover-tags mono">
@@ -1945,7 +2019,7 @@ function GalleryForm({ initial, pairs, store, onCancel, onSubmit }){
       <div className="form">
         <Field label="이미지" hint="여러 장 가능 · 첫 장이 대표">
           <div className="addrow">
-            <label className="btn filebtn">파일 추가
+            <label className="btn filebtn">+ 파일에서 고르기
               <input type="file" accept="image/*" multiple onChange={addFiles}/>
             </label>
             <input className="in" value={urlInput} onChange={e=>setUrlInput(e.target.value)}
