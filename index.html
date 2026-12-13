@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <title>PERSONAL ARCHIVE</title>
 <meta name="description" content="자작 캐릭터 페어 디데이 · 커미션 갤러리 · 로그 아카이브" />
@@ -598,6 +598,55 @@ html[data-accent-tone="light"][data-theme="light"]{--accent-text:var(--ink);}
 .modal.edit .foot .btn:not(.primary):hover{color:var(--ink);}
 .modal.edit .foot .btn.primary{min-width:120px;}
 
+/* ───────────── COMPACT v2 — 편집창·설정 한 단계 축소 ───────────── */
+.mhead{padding:10px 18px 10px;}
+.mhead-t{font-size:clamp(24px,3.2vw,32px); margin-top:4px;}
+.modal.edit{max-width:540px;} .modal.edit.wide{max-width:680px;}
+.modal.edit .modal-body{padding:14px 18px 16px;}
+.modal.edit .form{gap:13px;} .modal.edit .f2{gap:14px;}
+.modal.edit .field{gap:1px;}
+.modal.edit .lab{font-size:8px; letter-spacing:.14em;}
+.modal.edit .in{font-size:14px; padding:5px 0 6px;}
+.modal.edit .in.lg{font-size:20px; letter-spacing:-.035em; padding:2px 0 6px;}
+.modal.edit input[type="date"].in{min-height:30px;}
+.modal.edit .ta{font-size:13px; padding:9px 10px; line-height:1.65;}
+.modal.edit .ta.lg{min-height:180px;}
+.modal.edit .mdprev{padding:12px; min-height:180px;}
+.modal.edit .seg{gap:14px;}
+.modal.edit .seg button{font-size:9px; padding:4px 0;}
+.modal.edit .sizer button{height:26px; width:24px; font-size:13px;}
+.modal.edit .sizer b{font-size:10px;}
+.modal.edit .mdhint{font-size:8.5px; line-height:1.8;}
+.modal.edit .check{font-size:11.5px; padding:2px 0;}
+.modal.edit .check input{width:13px; height:13px;}
+.modal.edit .preview{padding:8px 10px;} .modal.edit .preview strong{font-size:17px;}
+.modal.edit .btn{height:32px; font-size:9.5px; padding:0 14px;}
+.modal.edit .foot{padding-top:12px;}
+.modal.edit .foot .btn.primary{min-width:104px;}
+.modal.edit .addrow .filebtn{height:46px;}
+.modal.edit .addrow > .btn:not(.filebtn){height:30px; min-height:30px;}
+.modal.edit .prevgrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));}
+.modal.edit .note{font-size:11.5px;}
+
+.tab-settings .panel-body{padding:12px;}
+.tab-settings .form{gap:10px;}
+.tab-settings .field{gap:4px;}
+.tab-settings .lab{font-size:8px;}
+.tab-settings .in{font-size:13px; padding:6px 8px;}
+.tab-settings .btn{height:30px; font-size:9.5px; padding:0 12px;}
+.tab-settings .seg button{padding:6px 6px; font-size:9px; border-color:var(--g2);}
+.tab-settings .seg button.on{border-color:var(--chip-bg);}
+.tab-settings .in{border-color:var(--g2);}
+.tab-settings .check{font-size:12px; padding:2px 0;}
+.tab-settings .check input{width:14px; height:14px;}
+.tab-settings .note{font-size:11.5px; line-height:1.65;}
+.tab-settings .note.small{font-size:10.5px;}
+.tab-settings .coverprev{min-height:130px; padding:8px;}
+.tab-settings .coverprev img{max-height:170px;}
+.tab-settings .sws{grid-template-columns:repeat(auto-fill,minmax(70px,1fr)); gap:6px;}
+.tab-settings .sw{padding:4px; gap:3px;}
+.tab-settings .mt{margin-top:10px;}
+
 /* ───────────────────────────── RESPONSIVE ───────────────────────────── */
 @media (max-width:1100px){
   :root{--rail:200px; --gap:16px;}
@@ -678,21 +727,31 @@ html[data-accent-tone="light"][data-theme="light"]{--accent-text:var(--ink);}
   .modal .foot .btn{flex:1; min-height:var(--tap); padding:0 8px; font-size:10px; letter-spacing:.06em;}
 
   .modal.edit{border:none;}
-  .mhead{flex:0 0 auto; padding:12px 16px 12px;}
-  .mhead .close{width:var(--tap); height:var(--tap); justify-content:flex-end; margin:-10px -6px -10px 0;}
-  .mhead-t{font-size:clamp(32px,10vw,44px);}
-  .modal.edit .modal-body{padding:16px 16px calc(80px + env(safe-area-inset-bottom));}
-  .modal.edit .foot{background:var(--paper); border-top:1px solid var(--hair); padding:8px 12px calc(8px + env(safe-area-inset-bottom));}
-  .modal.edit .foot .btn{min-height:42px; height:42px; font-size:10px; letter-spacing:.14em;}
-  .modal.edit .seg button{min-height:38px;}
-  .modal.edit .btn{min-height:38px;}
+  .mhead{padding:8px 14px 9px;}
+  .mhead .close{margin:-12px -8px -12px 0;}
+  .mhead-t{font-size:clamp(24px,7.6vw,30px);}
+  .modal.edit .modal-body{padding:12px 14px calc(68px + env(safe-area-inset-bottom)) !important;}
+  .modal.edit .foot{padding:6px 10px calc(6px + env(safe-area-inset-bottom)) !important;}
+  .modal.edit .foot .btn{min-height:38px !important; height:38px !important; font-size:9.5px !important;}
+  .modal.edit .seg button{min-height:32px !important;}
+  .modal.edit .btn{min-height:32px;}
+  .modal.edit .sizer{min-height:32px !important;}
+  .modal.edit .sizer button{width:30px !important;}
+  .modal.edit .ta{font-size:13px;}
+  .tab-settings .btn{min-height:34px;}
+  .tab-settings .seg button{min-height:32px;}
+  .tab-settings .panel-body{padding:10px;}
+  .mhead{flex:0 0 auto; padding:8px 14px 9px;}
+  .mhead .close{width:40px; height:40px; justify-content:flex-end; margin:-12px -8px -12px 0;}
+  .mhead-t{font-size:clamp(24px,7.6vw,30px);}
+  .modal.edit .foot{background:var(--paper); border-top:1px solid var(--hair);}
+  .modal.edit .foot .btn{letter-spacing:.14em;}
   .modal.edit .editbar .seg{flex:0 0 auto;}
-  .modal.edit .sizer{flex:0 0 auto; min-height:38px;}
-  .modal.edit .sizer button{width:34px;}
+  .modal.edit .sizer{flex:0 0 auto;}
   .modal.edit .sizer-lab{display:none;}
   .ta{font-size:16px;}
-  .ta.lg{font-size:16px !important; min-height:44vh;}
-  .codearea{font-size:16px !important; white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:hidden; line-height:1.55;}
+  .ta.lg{min-height:38vh;}
+  .codearea{font-size:13px !important; white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:hidden; line-height:1.55;}
   .mdprev{min-height:200px; max-height:none;}
   .editbar .seg{flex:1 1 100%;}
   .sizer{flex:1 1 100%; justify-content:space-between; min-height:var(--tap);}
@@ -1387,7 +1446,7 @@ function App(){
           </div>
         </div>
 
-        <main className="sheet">
+        <main className={`sheet tab-${tab}`}>
           {tab==="home" && <Dashboard data={data} store={store} go={go}/>}
 
           {tab==="pairs" && <PairsView pairs={data.pairs} setPairs={setPairs} intent={intent} clear={()=>setIntent(null)}/>}
@@ -2196,7 +2255,7 @@ function LogsView({ logs, setLogs, pairs, intent, clear }){
             <span>{isHtml(open)?"HTML · ":""}{plainOf(open).length.toLocaleString()}자 · 약 {Math.max(1,Math.round(plainOf(open).length/500))}분</span>
             {(open.tags||[]).length ? <span>{open.tags.map(t=>`#${t}`).join(" ")}</span> : null}
           </div>
-          <Body log={open} className="read-body" style={{fontSize:(open.fontSize||14)+"px"}}/>
+          <Body log={open} className="read-body" style={{fontSize:(open.fontSize||12)+"px"}}/>
           <div className="foot">
             <Btn onClick={()=>togglePin(open.id)}>{open.pinned ? "고정 해제" : "맨 위 고정"}</Btn>
             <Btn onClick={()=>{ setEditing(open); setOpen(null); }}>수정</Btn>
@@ -2213,7 +2272,7 @@ const DRAFT_KEY = "archive.draft";
 function LogForm({ initial, pairs, onCancel, onSubmit }){
   const [f,setF] = useState({ id:initial.id, title:initial.title||"", body:initial.body||"",
     date:initial.date||todayISO(), pairId:initial.pairId||"", tags:(initial.tags||[]).join(", "),
-    fontSize:initial.fontSize||14, pinned:!!initial.pinned,
+    fontSize:initial.fontSize||12, pinned:!!initial.pinned,
     format:initial.format||"md", createdAt:initial.createdAt });
   const [tab,setTab] = useState("write");
   const [draft,setDraft] = useState(null);
@@ -2277,17 +2336,17 @@ function LogForm({ initial, pairs, onCancel, onSubmit }){
             </div>
             <div className="sizer">
               <span className="sizer-lab">글자 크기</span>
-              <button onClick={()=>setF({...f, fontSize:Math.max(11,(f.fontSize||14)-1)})}
-                disabled={(f.fontSize||14)<=11} aria-label="글자 작게">−</button>
-              <b>{f.fontSize||14}</b>
-              <button onClick={()=>setF({...f, fontSize:Math.min(24,(f.fontSize||14)+1)})}
-                disabled={(f.fontSize||14)>=24} aria-label="글자 크게">+</button>
-              {(f.fontSize||14)!==14 ? <button className="sizer-reset" onClick={()=>setF({...f, fontSize:14})}>기본</button> : null}
+              <button onClick={()=>setF({...f, fontSize:Math.max(11,(f.fontSize||12)-1)})}
+                disabled={(f.fontSize||12)<=11} aria-label="글자 작게">−</button>
+              <b>{f.fontSize||12}</b>
+              <button onClick={()=>setF({...f, fontSize:Math.min(24,(f.fontSize||12)+1)})}
+                disabled={(f.fontSize||12)>=24} aria-label="글자 크게">+</button>
+              {(f.fontSize||12)!==12 ? <button className="sizer-reset" onClick={()=>setF({...f, fontSize:12})}>기본</button> : null}
             </div>
           </div>
           {tab==="write" ? (<>
             <textarea className={`in ta lg ${f.format==="html"?"codearea":""}`} rows={14} value={f.body} onChange={set("body")}
-              style={f.format==="html" ? null : {fontSize:(f.fontSize||14)+"px"}}
+              style={f.format==="html" ? null : {fontSize:(f.fontSize||12)+"px"}}
               spellCheck={f.format!=="html"}
               placeholder={f.format==="html"
                 ? "<p>백업해 둔 HTML 코드를 그대로 붙여넣으세요.</p>"
@@ -2305,7 +2364,7 @@ function LogForm({ initial, pairs, onCancel, onSubmit }){
             </p>
           </>) : (
             f.body.trim()
-              ? <div className="mdprev"><Body log={f} style={{fontSize:(f.fontSize||14)+"px"}}/></div>
+              ? <div className="mdprev"><Body log={f} style={{fontSize:(f.fontSize||12)+"px"}}/></div>
               : <div className="mdprev empty-prev">아직 쓴 내용이 없습니다.</div>
           )}
         </div>
